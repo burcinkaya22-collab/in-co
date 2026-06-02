@@ -1,0 +1,511 @@
+/* ==========================================================================
+   1. COLOR PALETTE & SYSTEM VARIABLES (Inspiration: Rebel Riot Style)
+   ========================================================================== */
+:root {
+    --bg-color: #121210;        /* Koyu Mat Dergi Siyahı */
+    --text-color: #ebd9c5;      /* Sıcak Pinterest Vintage Kremi */
+    --header-bg: #1c1a17;
+    --accent-color: #d1b48c;    /* Soft Ahşap / Gold Tonu */
+    --card-bg: #1a1916;
+    --input-bg: #211f1c;
+    --table-border: #2e2b26;
+    --font-heading: 'Impact', 'Arial Black', sans-serif; /* Kalın, vurucu dergi başlık fontu */
+}
+
+/* Ödev Madde 8 için Açık Renk Düzeni (Açık Kağıt Efekti) */
+body.light-theme {
+    --bg-color: #eae5da;        /* Şablonlardaki meşhur krem arka plan */
+    --text-color: #1c1a17;      /* Koyu font rengi */
+    --header-bg: #dfd9cc;
+    --accent-color: #8c6d43;
+    --card-bg: #f3eee3;
+    --input-bg: #ffffff;
+    --table-border: #cdbfa8;
+}
+
+/* ==========================================================================
+   2. GLOBAL ELEMENT SECHICILERI (Ödev Madde 3)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Tasarımdaki O Büyük, Vurucu Başlık Düzeni */
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    line-height: 0.95;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   3. CLASS SECHICILERI (Ödev Madde 3 - Dergi Düzeni Tasarımı)
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+/* --- LOGO: İSTEDİĞİN GİBİ ÖZEL İTALIC --- */
+.logo {
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-style: italic; /* Tam istediğin asortik duruş */
+    color: var(--text-color);
+}
+
+/* --- HERO SECTION (Bold Squarespace Esintili Büyük Banner) --- */
+.hero-section {
+    /*images klasörünün içindeki indir.jpg dosyasını çeker*/
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('../images/indir.jpg') no-repeat center center/cover;
+    height: 550px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 2px solid var(--text-color);
+}
+.hero-content {
+    max-width: 750px;
+    text-align: left;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    padding: 5px 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #e5e5e5;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+.hero-btn {
+    display: inline-block;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 600px; /* Kutunun ekranda çok devasa büyümesini engeller */
+    margin: 20px auto; /* Sağdan soldan ve alt-üstten güzelce ortalar */
+    padding: 10px;
+    background-color: var(--card-bg); /* Sitenin kart arka plan rengi */
+    border: 1px solid var(--table-border); /* İnce şık retro çerçeve */
+    box-sizing: border-box; /* Taşmaları kesin olarak engeller */
+    border-radius: 4px; /* Köşeleri hafifçe yumuşatır */
+}
+
+.video-container video {
+    display: block;
+    width: 100%; /* Videonun genişliğini kutuya tamamen eşitler */
+    height: auto; /* Yüksekliği oran koruyarak otomatik ayarlar, basık durmaz */
+}
+
+/* --- ASİMETRİK EDİTÖRYAL GRID SİSTEMİ --- */
+.about-grid, .archive-grid {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    margin-bottom: 60px;
+}
+
+.about-text, .archive-list-container { flex: 1.2; }
+.about-image, .archive-visual { flex: 0.8; }
+
+.editorial-p {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    font-weight: 500;
+    margin-bottom: 25px;
+    border-left: 3px solid var(--text-color);
+    padding-left: 15px;
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(15%);
+    border: 1px solid var(--table-border);
+}
+
+/* Polaroid Görünümü (İlham görselindeki gibi yerleşim) */
+.responsive-img-polaroid {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transform: rotate(2deg);
+    border: 1px solid #ddd;
+}
+
+/* --- MENÜ VE TABLO ALANI (Ödev Madde 6) --- */
+.menu-display-grid {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+    align-items: center;
+}
+
+.menu-visual { flex: 0.7; text-align: center; }
+.table-container { flex: 1.3; }
+
+.menu-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.coffee-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.coffee-table th {
+    background-color: transparent;
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    padding: 12px 10px;
+    border-bottom: 3px solid var(--text-color);
+    text-align: left;
+}
+
+.coffee-table td {
+    padding: 18px 10px;
+    border-bottom: 1px solid var(--table-border);
+    font-size: 1.05rem;
+}
+
+.coffee-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+body.light-theme .coffee-table tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.coffee-table tfoot td {
+    font-style: italic;
+    padding-top: 15px;
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* --- İÇ İÇE SIRA DÜZENİ (Ödev Madde 6) --- */
+.main-list {
+    margin-top: 30px;
+    padding-left: 20px;
+}
+
+.main-list > li {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.main-list ul {
+    list-style-type: square;
+    margin-left: 25px;
+    margin-top: 10px;
+}
+
+.main-list ul li {
+    font-size: 1rem;
+    font-weight: normal;
+    text-transform: none;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+/* --- SSS SÖZLEŞMELİ AKORDEON PANELİ (Ödev Madde 8) --- */
+.faq-section { margin-top: 80px; }
+
+.accordion {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 22px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    border-left: 4px solid var(--text-color);
+}
+
+.panel {
+    background-color: rgba(0,0,0,0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+}
+.panel p { padding: 20px; }
+
+/* ==========================================================================
+   4. İLETİŞİM SAYFASI & GELİŞMİŞ FORM ALANI (Ödev Madde 7)
+   ========================================================================== */
+.contact-layout {
+    display: flex;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.contact-info-panel { flex: 0.9; }
+.contact-form-container { flex: 1.1; background-color: var(--card-bg); padding: 40px; border: 1px solid var(--table-border); }
+
+.shop-info-card {
+    margin-top: 30px;
+    border-top: 1px solid var(--table-border);
+    padding-top: 15px;
+}
+.shop-info-card h3 {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    opacity: 0.7;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--table-border);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    outline: none;
+    font-size: 1rem;
+}
+
+/* Ödev Madde 7: Focus Efekti */
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--text-color);
+}
+
+.form-group-row { margin-bottom: 20px; }
+.row-main-label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; }
+.radio-options label { margin-right: 20px; font-size: 0.95rem; }
+
+.form-group-checkbox { margin-bottom: 25px; font-size: 0.9rem; }
+
+.submit-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    width: 100%;
+    padding: 16px;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* Ödev Madde 7: Active Efekti */
+.submit-btn:active {
+    transform: scale(0.99);
+}
+
+.alert-box {
+    padding: 15px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    display: none;
+}
+
+/* ==========================================================================
+   5. ID SECHICILERI (Ödev Madde 3)
+   ========================================================================== */
+header {
+    background-color: var(--header-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--table-border);
+    position: sticky;
+    top: 0; z-index: 1000;
+}
+
+#main-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#main-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 14px;
+}
+
+#main-nav a:hover, #main-nav a.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+#theme-toggle {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    padding: 6px 14px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+#theme-toggle:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+footer {
+    background-color: var(--header-bg);
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--table-border);
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-top: auto;
+}
+
+/* RESPONSIVE DÜZENLEME */
+@media (max-width: 850px) {
+    header { flex-direction: column; gap: 15px; }
+    .about-grid, .archive-grid, .menu-display-grid, .contact-layout { flex-direction: column; gap: 40px; }
+    .hero-content h1 { font-size: 2.8rem; }
+    .section-title { font-size: 2.3rem; }
+}
+
+/* ==========================================================================
+   AYDINLIK MOD (LIGHT MODE) TASARIMI
+   ========================================================================== */
+
+/* Sayfaya aydınlık mod sınıfı eklendiğinde devreye girecek renkler */
+body.light-mode {
+    background-color: #ffffff !important; /* Arka planı bembeyaz yapar */
+    color: #111111 !important;            /* Yazıları koyu füme/siyah yapar */
+}
+
+/* Aydınlık modda kartların, tabloların ve menünün renklerini alt stillere göre uyarlıyoruz */
+body.light-mode header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #111111;
+}
+
+body.light-mode nav a {
+    color: #111111;
+}
+
+body.light-mode nav a.active {
+    border-bottom: 2px solid #111111;
+}
+
+body.light-mode footer {
+    background-color: #f8f9fa;
+    color: #555555;
+    border-top: 1px solid #cccccc;
+}
+
+/* Form kutularını ve kartları aydınlık moda uyduruyoruz */
+body.light-mode .shop-info-card, 
+body.light-mode .contact-form-container,
+body.light-mode .video-container {
+    background-color: #f1f3f5 !important;
+    border: 1px solid #cccccc !important;
+    color: #111111 !important;
+}
+
+body.light-mode input, 
+body.light-mode select, 
+body.light-mode textarea {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #aaaaaa !important;
+}
+
+/* Butonun kendi şık retro tasarımı */
+.theme-btn {
+    background: none;
+    border: 1px solid var(--text-color, #ffffff);
+    color: var(--text-color, #cfa3a3);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .theme-btn {
+    border: 1px solid #111111;
+    color: #111111;
+}

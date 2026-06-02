@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menü & Plaklar | In&Co</title>
+   <link rel="stylesheet" href="in-co.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">In&Co</div>
+        <nav id="main-nav">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="about.html">Hakkımızda</a>
+            <a href="menu.html" class="active">Menü & Plaklar</a>
+            <a href="archive.html">Koleksiyonumuz</a>
+            <a href="contact.html">İletişim</a>
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Mod</button>
+           
+        </nav>
+     
+    
+       
+    </nav>
+    </header>
+
+    <main class="container">
+        <section class="menu-section">
+            <h1 class="section-title">FİYATLANDIRMA</h1>
+            <p class="section-subtitle">In&Co ritmine uygun hazırlanan özel kahvelerimiz ve analog müzik köşesi deneyim ücretleri.</p>
+
+            <!-- İlham görselindeki gibi bir tarafta fotoğraf bir tarafta büyük tablo listesi -->
+            <div class="menu-display-grid">
+                <div class="menu-visual">
+                    <img src="images/ramsterdam cafe.jpg" alt="In&Co Menü Tasarımı" class="menu-img">
+                </div>
+
+                <div class="table-container">
+                    <!-- Ödev Madde 6: thead, tbody, tfoot İçeren Tablo Yapısı -->
+                    <table class="coffee-table">
+                        <thead>
+                            <tr>
+                                <th>Deneyim / Ürün</th>
+                                <th>Detaylar</th>
+                                <th>Fiyat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Filtre Kahve / Türk Kahvesi</td>
+                                <td>Taze Öğütülmüş Çekirdek</td>
+                                <td>65 ₺</td>
+                            </tr>
+                            <tr>
+                                <td>In&Co CD Case Latte</td>
+                                <td>Özel Aromalı & Kalp Buzlu</td>
+                                <td>85 ₺</td>
+                            </tr>
+                            <tr>
+                                <td>Müzik Köşesi & Kulaklık Masası</td>
+                                <td>1 Saatlik Kişisel Kullanım</td>
+                                <td>120 ₺</td>
+                            </tr>
+                            <tr>
+                                <td>Nostaljik Dönem Plak Kiralama</td>
+                                <td>Haftalık Masada Dinleme</td>
+                                <td>150 ₺</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2">Öğrenci kartlarına müzik alanları %20 indirimlidir.</td>
+                                <td>KDV Dahildir.</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 In&Co - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+   <script src="in-co.js"></script>
+</body>
+</html>
